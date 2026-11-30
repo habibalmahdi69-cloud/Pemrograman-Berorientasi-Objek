@@ -1,3 +1,5 @@
+package Quiz.Quiz3;
+
 import java.util.Scanner;
 
 public class NamaHari {

@@ -1,6 +1,6 @@
 import java.util.Scanner; // Mengimpor kelas Scanner dari pustaka java.util untuk mengambil input dari pengguna
 
-public class Praktikum3 {
+public class BilanganTerbesar {
 
     public static void main(String[] args) {
 
