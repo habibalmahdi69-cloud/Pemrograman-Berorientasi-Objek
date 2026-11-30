@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Project {
+public class Projek {
     // Jadwal lapangan A dan B. Tiap array punya 24 kotak (jam 0 sampai 23).
     // Isi 0 = jam kosong, isi 1 = jam sudah dipesan.
     static int[] jadwalA = new int[24];
