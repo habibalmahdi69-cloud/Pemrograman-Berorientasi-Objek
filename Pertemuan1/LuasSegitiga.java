@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Triangle
+public class LuasSegitiga
 {
     public static void main(String[] args)
     {

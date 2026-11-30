@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Rectangle
+public class LuasPersegiPanjang
 {
     public static void main(String[] args)
     {
