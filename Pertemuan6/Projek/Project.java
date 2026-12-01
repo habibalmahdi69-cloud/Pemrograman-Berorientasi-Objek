@@ -1,5 +1,3 @@
-
-
 package Projek;
 import java.util.Scanner;
 
