@@ -1,3 +1,4 @@
+
 class Fruits {
     String warna;
 
@@ -18,7 +19,7 @@ class Orange extends Citrus {
     }
 }
 
-public class Main {
+public class Soal2 {
     public static void main(String[] args) {
         Orange o = new Orange();
         o.warna = "Oranye";

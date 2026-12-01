@@ -1,3 +1,5 @@
+
+
 class Employee {
     String nama;
     int gaji;
@@ -26,7 +28,7 @@ class Designer extends Employee {
     }
 }
 
-public class Main {
+public class Soal1 {
     public static void main(String[] args) {
         Manager m = new Manager();
         m.nama = "Andi";

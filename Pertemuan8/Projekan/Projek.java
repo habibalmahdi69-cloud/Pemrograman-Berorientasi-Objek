@@ -51,7 +51,7 @@ class Booking {
     }
 }
 
-public class Pert8 {
+public class Projek {
     static Scanner input = new Scanner(System.in);
     static Booking[] daftar = new Booking[50];
     static int jumlah = 0;

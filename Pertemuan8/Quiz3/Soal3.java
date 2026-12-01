@@ -26,7 +26,7 @@ class Student extends Person implements Learner, Athlete {
     }
 }
 
-public class Main {
+public class Soal3 {
     public static void main(String[] args) {
         Student s = new Student();
         s.nama = "Habib";
