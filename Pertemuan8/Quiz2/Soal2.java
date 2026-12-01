@@ -1,4 +1,4 @@
-
+package Quiz2;
 class Fruits {
     String warna;
 

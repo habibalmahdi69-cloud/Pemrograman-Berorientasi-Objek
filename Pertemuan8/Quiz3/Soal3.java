@@ -1,3 +1,4 @@
+package Quiz3;
 class Person {
     String nama;
     int umur;

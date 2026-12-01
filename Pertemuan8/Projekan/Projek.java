@@ -1,3 +1,4 @@
+package Projekan;
 import java.util.Scanner;
 
 class Lapangan {
