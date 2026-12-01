@@ -1,3 +1,6 @@
+
+
+package Projek;
 import java.util.Scanner;
 
 class Booking {
