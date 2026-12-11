@@ -59,5 +59,6 @@ public class Quiz2 {
 
         System.out.println("\nUji ubah UTS menjadi 150:");
         m.setUts(150);
+        in.close();
     }
 }
