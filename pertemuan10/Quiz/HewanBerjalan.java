@@ -1,4 +1,4 @@
-package pertemuann10;
+package pertemuan10.Quiz;
 
 public class HewanBerjalan extends Hewan {
     private int jumlahKaki;

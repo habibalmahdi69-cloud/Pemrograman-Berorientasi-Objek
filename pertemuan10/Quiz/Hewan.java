@@ -1,4 +1,4 @@
-package pertemuann10;
+package pertemuan10.Quiz;
 
 public class Hewan {
     // Public: Bisa diakses dari mana saja

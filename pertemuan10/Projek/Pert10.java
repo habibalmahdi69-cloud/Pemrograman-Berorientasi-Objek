@@ -1,3 +1,4 @@
+package pertemuan10.Projek;
 
 import java.util.Scanner;
 
