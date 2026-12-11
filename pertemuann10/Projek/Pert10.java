@@ -1,16 +1,18 @@
 
 import java.util.Scanner;
 
-// Superclass
+// Pertemuan 2: Class, atribut, tipe data, dan variabel
 class Lapangan {
     private String nama;
     private int harga;
 
+    // Pertemuan 4: Constructor
     public Lapangan(String nama, int harga) {
-        this.nama = nama;
-        this.harga = harga;
+        setNama(nama);
+        setHarga(harga);
     }
 
+    // Pertemuan 5-6: Getter untuk mengambil nilai atribut private
     public String getNama() {
         return nama;
     }
@@ -19,23 +21,30 @@ class Lapangan {
         return harga;
     }
 
+    // Pertemuan 5-6: Setter untuk mengubah nilai atribut private
+    public void setNama(String nama) {
+        this.nama = nama;
+    }
+
+    public void setHarga(int harga) {
+        this.harga = harga;
+    }
+
+    // Pertemuan 4: Function dengan parameter dan return
     public int hitungHarga(int lama) {
         return harga * lama;
     }
 }
 
-// Subclass Lapangan A (Inheritance)
+// Pertemuan 8-9: Inheritance (subclass dari Lapangan)
 class LapanganA extends Lapangan {
     public LapanganA() {
         super("A", 100000);
     }
 
-    // Overriding: menghitung harga dengan diskon 10%
+    // Pertemuan 10: Polymorphism dengan method overriding
     @Override
     public int hitungHarga(int lama) {
-
-        // Pertemuan 7: Call Frames - Simple Variables
-        // lama adalah parameter dan total adalah variabel lokal
         int total = getHarga() * lama;
 
         if (lama >= 3) {
@@ -46,67 +55,100 @@ class LapanganA extends Lapangan {
     }
 }
 
-// Subclass Lapangan B (Inheritance)
+// Pertemuan 8-9: Inheritance (subclass dari Lapangan)
 class LapanganB extends Lapangan {
     public LapanganB() {
         super("B", 150000);
     }
 
-    // Overriding: menambahkan biaya lampu
+    // Pertemuan 10: Polymorphism dengan method overriding
     @Override
     public int hitungHarga(int lama) {
         return getHarga() * lama + 20000;
     }
 }
 
-// Class Booking
+// Pertemuan 5-6: Encapsulation pada class Booking
 class Booking {
     private String nama;
     private Lapangan lapangan;
     private int lama;
 
     public Booking(String nama, Lapangan lapangan, int lama) {
+        setNama(nama);
+        setLapangan(lapangan);
+        setLama(lama);
+    }
+
+    // Pertemuan 5-6: Getter
+    public String getNama() {
+        return nama;
+    }
+
+    public Lapangan getLapangan() {
+        return lapangan;
+    }
+
+    public int getLama() {
+        return lama;
+    }
+
+    // Pertemuan 5-6: Setter
+    public void setNama(String nama) {
         this.nama = nama;
+    }
 
-        // Pertemuan 7: Call Frames - Reference Variables
-        // lapangan menerima referensi objek LapanganA atau LapanganB
+    public void setLapangan(Lapangan lapangan) {
         this.lapangan = lapangan;
+    }
 
+    public void setLama(int lama) {
         this.lama = lama;
     }
 
+    // Pertemuan 4: Method void untuk menampilkan struk
     public void tampilkanStruk() {
         System.out.println("\n===== STRUK BOOKING =====");
-        System.out.println("Nama Pemesan : " + nama);
+        System.out.println("Nama Pemesan : " + getNama());
         System.out.println("Lapangan     : " + lapangan.getNama());
-        System.out.println("Lama Sewa    : " + lama + " jam");
-
-        // Pertemuan 10: Polymorphism
-        // Method hitungHarga dijalankan sesuai objek lapangan
+        System.out.println("Lama Sewa    : " + getLama() + " jam");
         System.out.println("Total Bayar  : Rp " + lapangan.hitungHarga(lama));
     }
 }
 
 // Main Program
 public class Pert10 {
-    // Pertemuan 7: Static Variable
+
+    // Pertemuan 7: Static variable
     static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
-
-        // Pertemuan 7: A Typical Calling Sequence
-        // main() memanggil method menu()
+        // Pertemuan 7: Pemanggilan static method
         menu();
     }
 
+    // Pertemuan 7: Static method
+    // Pertemuan 4: Fungsi rekursif, karena menu() memanggil dirinya sendiri
     static void menu() {
-        System.out.println("=== BOOKING LAPANGAN FUTSAL ===");
+        System.out.println("\n=== BOOKING LAPANGAN FUTSAL ===");
         System.out.println("1. Booking Lapangan A");
         System.out.println("2. Booking Lapangan B");
-        System.out.print("Pilih Lapangan: ");
+        System.out.println("0. Keluar");
+        System.out.print("Pilih Menu: ");
 
         int pilih = input.nextInt();
         input.nextLine();
+
+        if (pilih == 0) {
+            System.out.println("Program selesai.");
+            return;
+        }
+
+        if (pilih != 1 && pilih != 2) {
+            System.out.println("Pilihan tidak tersedia.");
+            menu(); // Rekursif: memanggil menu() kembali
+            return;
+        }
 
         System.out.print("Nama Pemesan: ");
         String nama = input.nextLine();
@@ -114,26 +156,21 @@ public class Pert10 {
         System.out.print("Lama Sewa (jam): ");
         int lama = input.nextInt();
 
-        // Pertemuan 7: Call Frames - Reference Variables
-        // Variabel lapangan menyimpan referensi objek
+        // Pertemuan 7: Reference variable
         Lapangan lapangan;
 
         if (pilih == 1) {
             lapangan = new LapanganA();
-        } else if (pilih == 2) {
-            lapangan = new LapanganB();
         } else {
-            System.out.println("Pilihan tidak tersedia.");
-            return;
+            lapangan = new LapanganB();
         }
 
-        // Pertemuan 7: Reference Variables
+        // Pertemuan 7: Reference variable
         Booking booking = new Booking(nama, lapangan, lama);
 
-        // Pertemuan 7: A Typical Calling Sequence
-        // menu() memanggil tampilkanStruk()
-        // tampilkanStruk() memanggil hitungHarga()
-        // hitungHarga() menggunakan getHarga()
         booking.tampilkanStruk();
+
+        // Pertemuan 4: Pemanggilan fungsi rekursif
+        menu();
     }
 }
