@@ -1,4 +1,4 @@
-package Projek;
+package Pertemuan06.Projek;
 import java.util.Scanner;
 
 class Booking {
